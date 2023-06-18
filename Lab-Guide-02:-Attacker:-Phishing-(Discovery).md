@@ -28,7 +28,7 @@ dig @8.8.8.8 learningforfun.net MX +short
   
 Websites like mxtoolbox.com will let us check the domains as well as tell us useful information like if the email relay is potentially open to spoofing as well as who the service provider is.
   
-![mx_learningforfun.jpg](https://github.com/TechRinger/SecurED/blob/main/docs/images/mx_learningforfun.jpg){.align-center}
+![mx_learningforfun.jpg](https://github.com/TechRinger/SecurED/blob/main/docs/images/mx_learningforfun.jpg)
 
 It's not uncommon to see organizations with multiple email servers for fallback...or leftover not properly cleaned up after a project migration.
 
@@ -55,12 +55,12 @@ Our main goal for identifying the IdP is see what website we need to clone to tr
 If we've identified Microsoft as the email provider we can use the generic Microsoft services login page to see if it's a valid domain by using test emails.  If we are correct Microsoft will redirect us to the targets client login page.
   
 Example of a domain not hosted by Microsoft (cite1.org)
-  ![ms_bad_domain.jpg](https://github.com/TechRinger/SecurED/blob/main/docs/images/ms_bad_domain.jpg){.align-center}
+  ![ms_bad_domain.jpg](https://github.com/TechRinger/SecurED/blob/main/docs/images/ms_bad_domain.jpg)
 
 Example of a domain that's hosted by Microsoft (notice at the top of the page we can see the "cliend_id" for the target).  After we are redirected to the page we can use see it error out when we use a incorrect email and ask for a password when we use the support@cite.org email listed as the help email on the website.
-  ![ms_correct_domain.jpg](https://github.com/TechRinger/SecurED/blob/main/docs/images/ms_correct_domain.jpg){.align-center}
+  ![ms_correct_domain.jpg](https://github.com/TechRinger/SecurED/blob/main/docs/images/ms_correct_domain.jpg)
 Using email found on website to verify no other IdP redirects are done.
-  ![ms_correct_email.jpg](https://github.com/TechRinger/SecurED/blob/main/docs/images/ms_correct_email.jpg){.align-center}
+  ![ms_correct_email.jpg](https://github.com/TechRinger/SecurED/blob/main/docs/images/ms_correct_email.jpg)
 
 ## Google Example
 
@@ -69,18 +69,18 @@ Google works a little bit differently, but we can use the same basic theory of t
 - Even if the email domain is hosted by Google, you will get an error unless the email account is also correct
 
 Here's an example of incorrect credentials
-![google_bad_info.jpg](https://github.com/TechRinger/SecurED/blob/main/docs/images/google_bad_info.jpg){.align-center}
+![google_bad_info.jpg](https://github.com/TechRinger/SecurED/blob/main/docs/images/google_bad_info.jpg)
 
 In this example a correct email was used
-![google_correct_domain.jpg](https://github.com/TechRinger/SecurED/blob/main/docs/images/google_correct_domain.jpg){.align-center}
+![google_correct_domain.jpg](https://github.com/TechRinger/SecurED/blob/main/docs/images/google_correct_domain.jpg)
 
 ## Google w/ 3rd Party IdP Example
-When the SaaS provider leverages a seperate IdP you'll get redirected to thier system.  As with the intigrated iDP, you'll need an actual account to pass the initial tests before redirected to the IdP.
+When the SaaS provider leverages a separate IdP you'll get redirected to their system.  As with the integrated iDP, you'll need an actual account to pass the initial tests before redirected to the IdP.
 
 Here's an example of incorrect credentials
-![google_3rd_party_idp_fail.jpg](https://github.com/TechRinger/SecurED/blob/main/docs/images/google_3rd_party_idp_fail.jpg){.align-center}
+![google_3rd_party_idp_fail.jpg](https://github.com/TechRinger/SecurED/blob/main/docs/images/google_3rd_party_idp_fail.jpg)
 
 In this example a correct email was used and we can see were redirected over to Okta, the IdP
-![google_3rd_party_idp.jpg](https://github.com/TechRinger/SecurED/blob/main/docs/images/google_3rd_party_idp.jpg){.align-center}
+![google_3rd_party_idp.jpg](https://github.com/TechRinger/SecurED/blob/main/docs/images/google_3rd_party_idp.jpg)
 
 ## Next Part: Phishing: Cloning the IdP
