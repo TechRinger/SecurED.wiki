@@ -1,13 +1,3 @@
----
-title: 00 - Prerequisite
-description: 
-published: true
-date: 2023-06-15T16:21:01.352Z
-tags: 
-editor: markdown
-dateCreated: 2023-05-26T21:34:49.785Z
----
-
 # Engagement Overview
 This is a 2-day confrense SecurED
 https://www.mcs4kids.com/o/mcs/page/secured-bootcamp
