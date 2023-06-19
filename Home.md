@@ -26,14 +26,13 @@ Before the confrence attendies should complete the following
 ## Requirements
 
 Attending should have access to the following:
-> 1. Internet
-> 2. Chrome/Firefox
-> 3. Virtual Machine (Local, Cloud, or WSL) based on one of the following:
-> - ParrotOS (https://www.parrotsec.org/)
-> - Kali (https://www.kali.org/)
-> - Your favorite distro with popular cyber tools loaded
-> 4. SSH Client
-{.is-info}
+1. Internet
+2. Chrome/Firefox
+3. Virtual Machine (Local, Cloud, or WSL) based on one of the following:
+  1. ParrotOS (https://www.parrotsec.org/)
+  2. Kali (https://www.kali.org/)
+  3. Your favorite distro with popular cyber tools loaded
+4. SSH Client
 
 Attending should have an understanding of the following:
 > 1. MITRE AT&TCK Framework
