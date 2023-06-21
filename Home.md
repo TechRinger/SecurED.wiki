@@ -1,5 +1,5 @@
 # Engagement Overview
-This is a 2-day confrense SecurED
+This is a 2-day conference SecurED
 https://www.mcs4kids.com/o/mcs/page/secured-bootcamp
 
 We will be presenting on two different tracks:
@@ -9,7 +9,7 @@ We will be presenting on two different tracks:
 
 ## Pre-Work
 
-Before the confrence attendies should complete the following
+Before the conference attendees should complete the following
 > 1. Latest Threat Briefing by Unit42
 > 2. Self Paced Online training:
 > - https://beacon.paloaltonetworks.com/
