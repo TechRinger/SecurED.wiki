@@ -1,5 +1,0 @@
-You are enjoying evening energy drink on Tuesday evening when you are alerted by one of the System Administrators around 18:30 that the domain controller appears to have been hit by Ransomware. They tell you that they cannot open any of their files and that a note was left on their desktop instructing them to pay a ransom before all of their data will be released on the dark web and lost forever. To make matters worse, after the administrator got back to his desk to log back in, he found that his password no longer worked!
-
-You've been asked to figure out how all this happened so you can fix the security holes in the network. Thankfully, because you have a consolidated logging solution including firewall and endpoint logs, you should have sufficient data to be able to determine the root cause. Log in to your XDR dashboard and start the hunt!
-
-At first glance we notice that there are several incidents in the dashboard, but one stands out with a maximum score of 100, severity of "High" and at least six Hosts that seem to have contributed via alerts to the overall incident:
