@@ -25,6 +25,7 @@ Following this rationale let's click on the rightmost alert "2E2D.tmp" to see wh
 
 ![[Pasted image 20230614115322.png]]
 We select the alert tab in the menu as indicated above to narrow down our results. We notice something that clearly demonstrates causality; The LB3.exe executable is responsible for running this process and was executed by user "WHITEHATFUN\jenkins". We also notice that in the File section, it looks like this process seems to be renaming things on behalf of the application "LB3.exe":
+<img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-14%20at%2011.57.52%20AM.png'/>
 ![[Pasted image 20230614115930.png]]
 We need some more data to make an accurate assertion as to the root cause however, so let's move to the left of the causality chain and see if the LB3.exe executable is our problem child. Left click on the LB3.exe alert and you can quickly see that there have been upwards of 30k alerts associated with the "file" category....definitely unusual. Clicking on the "File" category we have our suspicions confirmed...this is ransomware running through various directories and renaming files:
 ![[Pasted image 20230614120125.png]]
