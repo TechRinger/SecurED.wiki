@@ -8,7 +8,8 @@ At first glance we notice that there are several incidents in the dashboard, but
 
 When we click on the Incident with the highest score, we are taken to the Incident dashboard that will show us various things such as the number of alerts that have contributed to this incident, the alert source and the assets involved as well as where each incident falls within the MITRE ATT&CK framework:
 <img src='https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-14%20at%2011.04.59%20AM.png'/>
-![[Pasted image 20230614110619.png]]The XDR agent seems to be creating a lot of noise. It might be good to check there first. Click on the XDR Agent alert source (underlined in green above) to bring up all alerts related to this incident:
+The XDR agent seems to be creating a lot of noise. It might be good to check there first. Click on the XDR Agent alert source (underlined in green above) to bring up all alerts related to this incident:
+<img src='https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-14%20at%2011.30.57%20AM.png'/>
 ![[Pasted image 20230614113133.png]]
 Because the incident was first reported to us by a systems administrator who claims the DC got hit with ransomware, our best bet is to right click on a cell with the name of the domain controller in it and select "Show rows with..." as seen above to filter out extra noise. Because we know the approximate time stamp of the alert, we might want to start searching from Jun 13th and after. Starting with the first alert on the 13th we notice that the category is "malware" and that the source user is a Domain User account rather than the DC Admin account. To further investigate, right click on that alert and select "Investigate Causality Chain>Open Card in new tab":
 ![[Pasted image 20230614113851.png]]
