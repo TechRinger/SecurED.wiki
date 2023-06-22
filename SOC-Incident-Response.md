@@ -16,7 +16,7 @@ Because the incident was first reported to us by a systems administrator who cla
 ![[Pasted image 20230614113851.png]]
 
 **NOTE** - Alternatively we could have searched for something related to "ransomware" in the "Alert Sources>XDR Agent" dropdown, or clicked on the impact hyperlink in the MITRE ATT&CK TTPmatrix which is where the Data Encryption  technique falls to take us to the same place as the image above did:
-<img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-14%20at%2011.40.11%20AM.png'/>
+<img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-15%20at%203.24.19%20PM.png'/>
 ![[Pasted image 20230615152807.png]]
 We can see a nice graph of undeniably related events in the causality chain view. In order to determine what process was associated with encrypting files we may generally want to start looking at processes from right to left as each process/alert has a parent that initiated it and understanding the logic flow is key to identifying loopholes:
 <img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-14%20at%2011.48.13%20AM.png'/>
