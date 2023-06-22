@@ -53,18 +53,23 @@ Returning back to the main incident, let's filter out some noise by selecting "A
 ![[Pasted image 20230620220428.png]]
 <img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-20%20at%2010.06.38%20PM.png'/>
 ![[Pasted image 20230620220720.png]]
-When the results are filter out, we obviously want to focus on anything with a "High" severity. Also, since we know that the causality chain for the incident on the domain controller started on June 13th, let's focus on alerts that day. Looking through the descriptions we can quickly spot a most unfortunate alert that almost always is attributable to malicious behavior "Meterpreter_86[was matched]":
+When the results are filtered out, we obviously want to focus on anything with a "High" severity. Also, since we know that the causality chain for the incident on the domain controller started on June 13th, let's focus on alerts that day. Looking through the descriptions we can quickly spot a most unfortunate alert that almost always is attributable to malicious behavior "Meterpreter_86[was matched]":
+<img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-20%20at%2010.08.55%20PM.png'/>
 ![[Pasted image 20230620221722.png]]
 Let's see what we can find out by digging into the causality chain that this alert is part of by right clicking on the alert and selecting "Investigate Causality Chain". When the causality chain pops up we immediately notice where cortex has detected malware in the COMSurrogate.exe executable. Let's expand the COMSurrogate.exe bubble to see the subprocesses it spawned by right clicking on it and selecting "View children". We see that it was responsible for starting the cmd.exe process so lets keep building out the "bubles" to view their chilren until we get either to the end, or to something interesting:
+<img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-20%20at%2010.21.36%20PM.png'/>
 ![[Pasted image 20230620222605.png]]
-After some poking around we find powershell...definitely normal behavior, but given the context with which it was invoked and the timeline around it, this is something we need to look into. Looking down at the alerts we see that powershell was responsible for creating an "Outgoing" network connection to our data center! In the alert description we also see that the destination port was 5985 which is used for WinRM which also uses wsmprovhost to handle connection requests. Could be coincidence but we are all in IT and we don't believe in coincidence right! 
+After some poking around we find powershell...definitely normal behavior, but given the context with which it was invoked and the timeline around it, this is something we need to look into. Looking down at the alerts we see that powershell was responsible for creating an "Outgoing" network connection to our data center! In the alert description, we also see that the destination port was 5985 which is used for WinRM which also uses wsmprovhost to handle connection requests. Could be a coincidence but we are all in IT and we don't believe in coincidence right?
+<img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-20%20at%209.48.22%20PM.png'/> 
 ![[Pasted image 20230620214923.png]]
 To confirm our suspicions, let's compare the timestamps from the Jenkins box (who's user was responsible for the alerts on the DC) and the first alert we received from the DC tied to the wsmprovhost process.
 
 ## Jenkins:
+<img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-20%20at%2010.40.20%20PM.png'/>
 ![[Pasted image 20230620224135.png]]
 
 ## DC:
+<img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-20%20at%2010.34.56%20PM.png'/>
 ![[Pasted image 20230620224244.png]]
 
 They match! We knew our intuition wouldn't let us down. There is still an issue that I see that bothers me slightly....why are the malicious executables different? They seem to have the same behavior but this might cause our investigation to take a little longer. On a hunch I decide to open up both causality chains to look at the file hash of both executables and can confirm that they are indeed the same file so we know we are definitely on the right track:
