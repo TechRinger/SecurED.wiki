@@ -49,7 +49,7 @@ Since we've reached the beginning of the causality chain with no clear indicatio
 
 Returning back to the main incident, let's filter out some noise by selecting "Agent Sources" and then "XDR Agent". When we are taken to the Incident Alerts Table we can right-click on an entry caused by our Jenkins server "WIN-E7MVNT898UV" and select "Show rows with ...":
 <img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-20%20at%2010.04.02%20PM.png'/>
-![[Pasted image 20230620220428.png]]
+
 <img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-20%20at%2010.06.38%20PM.png'/>
 
 When the results are filtered out, we obviously want to focus on anything with a "High" severity. Also, since we know that the causality chain for the incident on the domain controller started on June 13th, let's focus on alerts that day. Looking through the descriptions we can quickly spot a most unfortunate alert that almost always is attributable to malicious behavior "Meterpreter_86[was matched]":
