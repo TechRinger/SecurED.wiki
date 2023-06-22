@@ -31,22 +31,27 @@ We need some more data to make an accurate assertion as to the root cause howeve
 <img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-14%20at%2011.48.13%20AM.png'/>
 ![[Pasted image 20230614120125.png]]
 While this doesn't help us get out of our ransomware situation, it gives us something to focus on....HOW did it get there? If we click on the "Alert" tab we can see that the first alert informs us that this executable was run via "cmd.exe":
+<img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-20%20at%2010.38.52%20AM.png'/>
 ![[Pasted image 20230620103929.png]]
 Continuing towards the left in the causality chain, let's see what data we can get from the cmd.exe alerts. Click on the cmd.exe bubble in the causality chain and in the table below select the "Process" tab to view the cmd.exe child processes :
+<img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-20%20at%2010.42.39%20AM.png'/>
 ![[Pasted image 20230620104315.png]]
 Above, we can clearly see that cmd.exe ran a powershell command to both download the LB3.exe file from the 172.16.160.100 host as well as run it which is why we also see "powershell.exe" in the causality chain as a forked off process that played some role in this attack. The question now is: who or what executed cmd.exe? 
 
 Going back to the causality chain, we see that whoami.exe seems to be responsible for the cmd.exe process, let's confirm this by clicking on the "whoami.exe" bubble:
+<img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-20%20at%2012.38.55%20PM.png'/>
 ![[Pasted image 20230620124208.png]]
 Indeed it does look like whoami.exe execuatable is malware which is something Cortex helps us identify simply by noting that any "bubble" encircled with red is identified as malware. We can also see that the path for this malware is NOT the default location for the whoami utility by looking at the "CMD" value above. Clicking on the "process" tab also confirms that this executable spawned the cmd.exe sub process.
 
 Also, what's up with this Jenkins user? This is a name we need to make note of because it's been in all the logs and we know this user is tied to our CI/CD tool located on another windows server in our segmented "DC" zone.
 
 
-Since we've reached the beginning of the causality chain with no clear indication as to how the file executable was delivered, we must think a little outside the box. Doing some research, we find that the process responsible for the first alert in this causility chain is Windows Management Provisional Host or "wsmprovhost". This application is the hosting process for the WinRM service which in turn is responsible for facilitating powershell remoting...definitely curious as we noticed that powershell has already been used in this attack. While there is no clear indication as to who initiated this attack, all signs seem to point to the user "Jenkins" which is the admin user of our CI/CD pipeline tool in the data center named "Jenkins". Let's see if we can spot any funny business on that server around the same time.
+Since we've reached the beginning of the causality chain with no clear indication as to how the file executable was delivered, we must think a little outside the box. Doing some research, we find that the process responsible for the first alert in this causality chain is Windows Management Provisional Host or "wsmprovhost". This application is the hosting process for the WinRM service which in turn is responsible for facilitating powershell remoting...definitely curious as we noticed that powershell has already been used in this attack. While there is no clear indication as to who initiated this attack, all signs seem to point to the user "Jenkins, " the admin user of our CI/CD pipeline tool in the data center named "Jenkins". Let's see if we can spot any funny business on that server around the same time.
 
-Returning back to the main incident, let's filter out some noise by selecting "Agent Sources" then "XDR Agent". When we are taken to the Incident Alerts Table we can right click on an entry cause by our Jenkins server "WIN-E7MVNT898UV" and selecting "Show rows with ...":
+Returning back to the main incident, let's filter out some noise by selecting "Agent Sources" and then "XDR Agent". When we are taken to the Incident Alerts Table we can right-click on an entry caused by our Jenkins server "WIN-E7MVNT898UV" and select "Show rows with ...":
+<img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-20%20at%2010.04.02%20PM.png'/>
 ![[Pasted image 20230620220428.png]]
+<img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-20%20at%2010.06.38%20PM.png'/>
 ![[Pasted image 20230620220720.png]]
 When the results are filter out, we obviously want to focus on anything with a "High" severity. Also, since we know that the causality chain for the incident on the domain controller started on June 13th, let's focus on alerts that day. Looking through the descriptions we can quickly spot a most unfortunate alert that almost always is attributable to malicious behavior "Meterpreter_86[was matched]":
 ![[Pasted image 20230620221722.png]]
