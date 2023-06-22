@@ -12,9 +12,11 @@ The XDR agent seems to be creating a lot of noise. It might be good to check the
 <img src='https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-14%20at%2011.30.57%20AM.png'/>
 ![[Pasted image 20230614113133.png]]
 Because the incident was first reported to us by a systems administrator who claims the DC got hit with ransomware, our best bet is to right click on a cell with the name of the domain controller in it and select "Show rows with..." as seen above to filter out extra noise. Because we know the approximate time stamp of the alert, we might want to start searching from Jun 13th and after. Starting with the first alert on the 13th we notice that the category is "malware" and that the source user is a Domain User account rather than the DC Admin account. To further investigate, right click on that alert and select "Investigate Causality Chain>Open Card in new tab":
+<img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-14%20at%2011.36.40%20AM.png'/>
 ![[Pasted image 20230614113851.png]]
 
 **NOTE** - Alternatively we could have searched for something related to "ransomware" in the "Alert Sources>XDR Agent" dropdown, or clicked on the impact hyperlink in the MITRE ATT&CK TTPmatrix which is where the Data Encryption  technique falls to take us to the same place as the image above did:
+<img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-14%20at%2011.40.11%20AM.png'/>
 ![[Pasted image 20230615152807.png]]
 In the causality chain view we can see a nice graph of undeniably related events. In order to determine what process was associated with encrypting files we may generally want to start looking at processes from right to left as each process/alert has a parent that initiated it and understanding the logic flow is key to identifying loopholes:
 ![[Pasted image 20230614115214.png]]
