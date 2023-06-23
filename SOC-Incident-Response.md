@@ -32,7 +32,7 @@ We need some more data to make an accurate assertion as to the root cause howeve
 While this doesn't help us get out of our ransomware situation, it gives us something to focus on....HOW did it get there? If we click on the "Alert" tab we can see that the first alert informs us that this executable was run via "cmd.exe":
 <img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-20%20at%2010.38.52%20AM.png'/>
 
-Continuing towards the left in the causality chain, let's see what data we can get from the cmd.exe alerts. Click on the cmd.exe bubble in the causality chain and in the table below select the "Process" tab to view the cmd.exe child processes :
+Continuing towards the left in the causality chain, let's see what data we can get from the cmd.exe alert. Click on the cmd.exe bubble in the causality chain and in the table below select the "Process" tab to view the cmd.exe child processes :
 <img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-20%20at%2010.42.39%20AM.png'/>
 
 Above, we can clearly see that cmd.exe ran a powershell command to both downloads the LB3.exe file from the 172.16.160.100 host as well as run it which is why we also see "powershell.exe" in the causality chain as a forked off process that played some role in this attack. The question now is: who or what executed cmd.exe? 
