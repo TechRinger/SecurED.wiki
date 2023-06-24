@@ -5,7 +5,7 @@ You've been asked to figure out how all this happened so you can fix the securit
 
 Before we get started it's super important to have familiarity with your infrastructure when threat hunting so we can understand where each of the alerts is coming from and do our best to recognize if assets are behaving abnormally:
 
-![image](https://github.com/TechRinger/SecurED/assets/26468606/8332e242-0883-4af1-87ed-05f824868d34)
+![image](https://github.com/TechRinger/SecurED/assets/26468606/01613a63-1c11-44be-9685-59ccef1f1a61)
 
 Log in to your XDR dashboard and start the hunt!
 
