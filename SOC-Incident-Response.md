@@ -143,6 +143,12 @@ Let's see if we can corroborate. Right click on the "chrome.exe" bubble and sele
 <img src = 'https://github.com/TechRinger/SecurED/blob/1e5d67dac9c56d37e0116944df97d531d79b2268/docs/images/Screenshot%202023-06-22%20at%201.00.24%20PM.png'>
 When you scroll to the bottom we finally see a call to the Word subprocess and we can see that it was referenced because Vader decided to click on a compelling link:
 <img src = 'https://github.com/TechRinger/SecurED/blob/1e5d67dac9c56d37e0116944df97d531d79b2268/docs/images/Screenshot%202023-06-22%20at%201.02.42%20PM.png'>
+
+Let's see if we can find out what the document is doing using our XDR tool. Exit out of the child processes and in the table below, click the "process" submenu. Scroll to the right until you get to the TARGET_PROCESS_COMMAND column and look for a cell that has cmd.exe in it:
+
+![image](https://github.com/TechRinger/SecurED/assets/26468606/3cbbda86-b059-4dcc-b3b2-3e1d2f707a33)
+
+
 This is clearly how our attacker got in! This document was responsible for the cmd.exe process calls we saw above, utilizing curl to grab the whoami.exe file from the web server. We can confirm this by grabbing the file and inspecting it:
 <img src = 'https://github.com/TechRinger/SecurED/blob/509668f39b0732c69ee8417670c2191f66d787dd/docs/images/Screenshot%202023-06-22%20at%202.15.39%20PM.png'>
 We should probably run a scan against this file hash against all of our endpoints, remove it and quarantine the endpoints for further analysis...That will at least stop the bleeding temporarily. 
