@@ -1,7 +1,13 @@
 # Incident Response
 You are enjoying a warm cup of tea on Tuesday evening when you are alerted by one of the System Administrators around 18:30 that the domain controller appears to have been hit by Ransomware. They tell you that they cannot open any of their files and that a note was left on their desktop instructing them to pay a ransom before all of their data will be released on the dark web and lost forever. To make matters worse, after the administrator got back to his desk to log back in, he found that his password no longer worked!
 
-You've been asked to figure out how all this happened so you can fix the security holes in the network. Thankfully, because you have a consolidated logging solution including firewall and endpoint logs, you should have sufficient data to be able to determine the root cause. Log in to your XDR dashboard and start the hunt!
+You've been asked to figure out how all this happened so you can fix the security holes in the network. Thankfully, because you have a consolidated logging solution including firewall and endpoint logs, you should have sufficient data to be able to determine the root cause. 
+
+Before we get started it's super important to have familiarity with your infrastructure when threat hunting so we can understand where each of the alerts is coming from and do our best to recognize if assets are behaving abnormally:
+
+![image](https://github.com/TechRinger/SecurED/assets/26468606/8332e242-0883-4af1-87ed-05f824868d34)
+
+Log in to your XDR dashboard and start the hunt!
 
 At first glance, we notice that there are several incidents in the dashboard, but one stands out with a maximum score of 100, severity of "High" and at least six Hosts that seem to have contributed via alerts to the overall incident:
 ![alt text](https://github.com/TechRinger/SecurED/blob/f45ba6ac871a0c825958d8459fe1d5483368e11c/docs/images/Screenshot%202023-06-14%20at%2010.16.04%20AM.png)
@@ -95,11 +101,11 @@ We could assume Vader is the root of our pain, but assumptions make a you-know-w
 
 Turns out Vader could not have been the culprit here because he didn't even know what Jenkins was and claimed to be "On Vacation destroying Jedi starting June 13th" (whatever that means). Lets return to the Incident section of Cortex and in the Alert Sources section click "See all" (Disregard the green line under XDR Agent as this is a copied image):
 <img src = 'https://github.com/TechRinger/SecurED/blob/c78cf7037cf6a1a60e843c57d356dc1f975a1788/docs/images/Screenshot%202023-06-14%20at%2011.04.59%20AM.png'>
-Because I caused all of this destruction and I don't want to misdirect you let's change the timestamp by clicking the funnel button next to the Timestamp column that looks like the funnel I circled below and changed the timeframe to be "Custom" and have the date set as June 21st for the start time and June 22nd as the end time:
-<img src = 'https://github.com/TechRinger/SecurED/assets/104225895/316a9e68-c3e3-4493-9b81-14d29bdc998e'>
+Because I caused all of this destruction and I don't want to misdirect you let's change the timestamp by clicking the funnel button next to the Timestamp column and changed the timeframe to be "Custom" and have the date set as June 21st for the start time and the end time:
+<img src = 'https://github.com/TechRinger/SecurED/blob/9345ab1b9271a7fbaf2ca8b4bce89c9fcb387bff/docs/images/Screenshot%202023-06-22%20at%203.05.55%20PM.png'>
 As you are, no doubt, accustomed to doing now, filter in the rows with Vader's computer by right clicking on the computer name next to one of his log entries and selecting "Show rows with":
 <img src = 'https://github.com/TechRinger/SecurED/blob/9345ab1b9271a7fbaf2ca8b4bce89c9fcb387bff/docs/images/Screenshot%202023-06-21%20at%205.53.31%20PM.png'>
-Again, to avoid confusion lets right click on the PAN NGFW alert with the timestamp (June 21st 2023 19:23:05) on the 12th from Vader's agent and "Investigate Causality Chain". When the causality chain pops up something that may immediately stand out is that there is a new addition to the causality chain; a firewall log correlation! We also see the same pesky, red encircled whoami.exe process...we MUST be on the right track! Let's start on the right side again and see what info we can dig up with regards to that plink.exe process which is a command line interface for putty:
+Again, to avoid confusion lets right click on the PAN NGFW alert with the timestamp (June 21st 2023 21:23:05) on the 12th from Vader's agent and "Investigate Causality Chain". When the causality chain pops up something that may immediately stand out is that there is a new addition to the causality chain; a firewall log correlation! We also see the same pesky, red encircled whoami.exe process...we MUST be on the right track! Let's start on the right side again and see what info we can dig up with regards to that plink.exe process which is a command line interface for putty:
 <img src = 'https://github.com/TechRinger/SecurED/blob/9345ab1b9271a7fbaf2ca8b4bce89c9fcb387bff/docs/images/Screenshot%202023-06-22%20at%2012.00.56%20PM.png'>
 Right out of the gate we notice a normal putty command that may have sketchy intentions. 
 
