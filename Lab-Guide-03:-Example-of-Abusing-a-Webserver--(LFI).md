@@ -20,34 +20,34 @@ Open a terminal session on your Kali box and enter the following commands to sta
 ~ >msfconsole
 ```
 
-### Now we need to load the exploit into MSFC so we can set the appropriate options
+Now we need to load the exploit into MSFC so we can set the appropriate options
 
 ```bash
 use exploit/unix/webapp/php_include
 ```
-### To see the options that are available to exploit this type of vulnerability you can enter "show options":
+To see the options that are available to exploit this type of vulnerability you can enter "show options":
 
 ![screen_shot_2023-04-25_at_10.40.42_am.png](https://github.com/TechRinger/SecurED/blob/main/docs/images/screen_shot_2023-04-25_at_10.40.42_am.png)
 
-### We can see what options are available, required, and what their current settings are. For this lab we will need to change the following options:
+We can see what options are available, required, and what their current settings are. For this lab we will need to change the following options:
 * RHOSTS
 * PHPURI
 * PATH
 * HEADERS
 
-### NOTE: To grab the appropriate header information you will need to open a web browser on your Kali machine and go to \<IP ADDRESS>/DVWA and open developer tools, go to the application tab, look at the "Cookies" information and write it down in a text editor for use in the next step:
+_NOTE: To grab the appropriate header information you will need to open a web browser on your Kali machine and go to \<IP ADDRESS>/DVWA and open developer tools, go to the application tab, look at the "Cookies" information and write it down in a text editor for use in the next step:_
 
 ![screen_shot_2023-04-25_at_11.04.53_am.png](https://github.com/TechRinger/SecurED/blob/main/docs/images/screen_shot_2023-04-25_at_11.04.53_am.png)
 
-### To set these options the syntax is \<set OPTION VALUE >. Your values for "RHOSTS" and "HEADERS" will be different so be sure to grab the vicitm machine address as well as your cookie for the exploit:
+To set these options the syntax is \<set OPTION VALUE >. Your values for "RHOSTS" and "HEADERS" will be different so be sure to grab the vicitm machine address as well as your cookie for the exploit:
 ![screen_shot_2023-04-25_at_10.49.29_am.png](https://github.com/TechRinger/SecurED/blob/main/docs/images/screen_shot_2023-04-25_at_10.49.29_am.png)
 
-### Finally, we need to set the payload we want delivered to the vulnerable service. In this case we are going to send a bind shell back to our listening Kali machine to gain shell access. To set the payload we will enter \<set payload php/meterpreter/bind_tcp>. 
+Finally, we need to set the payload we want delivered to the vulnerable service. In this case we are going to send a bind shell back to our listening Kali machine to gain shell access. To set the payload we will enter \<set payload php/meterpreter/bind_tcp>. 
 
-### Now with all options set we can attempt to exploit the target with the "exploit" command. If all the options were entered successfully we should now see a "meterpreter \>" prompt:
+Now with all options set we can attempt to exploit the target with the "exploit" command. If all the options were entered successfully we should now see a "meterpreter \>" prompt:
 ![screen_shot_2023-04-25_at_10.54.09_am.png](https://github.com/TechRinger/SecurED/blob/main/docs/images/screen_shot_2023-04-25_at_10.54.09_am.png)
 
-### In the meterpreter window we can now issue commands as if we were on the web server itself:
+In the meterpreter window we can now issue commands as if we were on the web server itself:
 ![screen_shot_2023-04-25_at_10.59.20_am.png](https://github.com/TechRinger/SecurED/blob/main/docs/images/screen_shot_2023-04-25_at_10.59.20_am.png)
 
 ## Congratulations! You can now begin enumerating the server to gather more data to escalate your privileges.
