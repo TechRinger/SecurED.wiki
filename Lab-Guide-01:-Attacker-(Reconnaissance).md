@@ -110,15 +110,15 @@ sudo cp /usr/local/go/bin/go /usr/bin
 ```
 Now that we have the requirements installed we can install httpx, Nuclei, & Subfinder by issuing the following commands:
 
-`bash
+```ash
 go install -v github.com/projectdiscovery/httpx/cmd/httpx@latest
 go install -v github.com/projectdiscovery/nuclei/v2/cmd/nuclei@latest
 go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
-`
+```
 _You can also copy these binaries to the user location to avoid using the full path to run them by:_
-`bash
+```bash
 sudo cp ~/go/bin/* /usr/bin
-`
+```
 
 ##### Nuclei
 
