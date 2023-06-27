@@ -98,7 +98,27 @@ Below is a snipit from running the same command on the http listening port to de
 
 
 
-#### Project Discovery
+### Project Discovery
+
+#### Golang & app installation
+We are going to need at least Golang version 1.20 or above for these packages.  To install Golang 10.2.5 on Linux run the following commands
+`bash
+wget https://go.dev/dl/go1.20.5.linux-amd64.tar.gz
+sudo tar -C /usr/local -xzf go1.20.5.linux-amd64.tar.gz
+# This next line is optional, but copies the binary to the primary user location
+sudo cp /usr/local/go/bin/go /usr/bin
+`
+Now that we have the requirements installed we can install httpx, Nuclei, & Subfinder by issuing the following commands:
+
+`bash
+go install -v github.com/projectdiscovery/httpx/cmd/httpx@latest
+go install -v github.com/projectdiscovery/nuclei/v2/cmd/nuclei@latest
+go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
+`
+_You can also copy these binaries to the user location to avoid using the full path to run them by:_
+`bash
+sudo cp ~/go/bin/* /usr/bin
+`
 
 ##### Nuclei
 
