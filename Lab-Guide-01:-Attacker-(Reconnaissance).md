@@ -98,9 +98,9 @@ Below is a snipit from running the same command on the http listening port to de
 
 
 
-### Project Discovery
+#### Project Discovery
 
-#### Golang & app installation
+##### Golang & app installation
 We are going to need at least Golang version 1.20 or above for these packages.  To install Golang 10.2.5 on Linux run the following commands
 ```bash
 wget https://go.dev/dl/go1.20.5.linux-amd64.tar.gz
@@ -120,7 +120,7 @@ _You can also copy these binaries to the user location to avoid using the full p
 sudo cp ~/go/bin/* /usr/bin
 ```
 
-##### Nuclei
+###### Nuclei
 
 Nuclei is a powerful open-source vulnerability scanning and detection tool used for security assessments and penetration testing of web applications. It is designed to efficiently identify security issues and misconfigurations by leveraging a vast collection of pre-defined templates known as "nuclei-templates."
 
@@ -180,7 +180,7 @@ Below is the same scan we did with Nikto to https://juice.shop.pwndyou.net
 [robots-txt-endpoint] [http] [info] https://juice.shop.pwndyou.net/ftp
 [openssh-detect] [tcp] [info] juice.shop.pwndyou.net:22 [SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.1]
 ```
-##### subfinder + httpx
+###### subfinder + httpx
 Subfinder and HTTPx are both popular tools that make domain & technology enumeration easy and fast. Let's take a closer look at each of them:
 
 Subfinder: Subfinder is an open-source subdomain discovery tool. It helps security professionals and researchers identify subdomains associated with a target domain. By leveraging various techniques, such as DNS brute-forcing, search engine scraping, and certificate transparency logs, Subfinder rapidly collects subdomains that may be of interest for further analysis. It aids in expanding the attack surface during security assessments and assists in identifying potential entry points that adversaries might exploit.
