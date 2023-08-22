@@ -13,8 +13,7 @@ At first glance, we notice that there are several incidents in the dashboard, bu
 ![image](https://github.com/TechRinger/SecurED/blob/1c3d16c15271c666fae934ba7693728c8a85d1b8/docs/images/Dashboard.png)
 
 When we click on the Incident with the highest score, we are taken to the Incident dashboard that will show us various things such as the number of alerts that have contributed to this incident, the alert source and the assets involved as well as where each incident falls within the MITRE ATT&CK framework:
-<img src='https://github.com/TechRinger/SecurED/blob/8eacf86023f5101a70927497b3a1461d7b61480e/docs/images/Incident17.png/>
-<img src='https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-14%20at%2011.04.59%20AM.png'/>
+<img src='https://github.com/TechRinger/SecurED/blob/8eacf86023f5101a70927497b3a1461d7b61480e/docs/images/Incident17.png'/>
 The XDR agent seems to be creating a lot of noise. It might be good to check there first. Click on the XDR Agent alert source (underlined in green above) to bring up all alerts related to this incident:
 <img src='https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-14%20at%2011.30.57%20AM.png'/>
 
