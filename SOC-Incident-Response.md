@@ -9,7 +9,7 @@ Before we get started it's super important to have familiarity with your infrast
 
 Log in to your XDR dashboard and start the hunt!
 
-At first glance, we notice that there are several incidents in the dashboard, but one stands out with a maximum score of 100, severity of "High" and at least six Hosts that seem to have contributed via alerts to the overall incident:
+At first glance, we notice that there are several incidents in the dashboard, but one stands out with a maximum score of 100, severity of "High" and at least four hosts that have contributed via alerts to the overall incident:
 ![image](https://github.com/TechRinger/SecurED/blob/1c3d16c15271c666fae934ba7693728c8a85d1b8/docs/images/Dashboard.png)
 
 When we click on the Incident with the highest score, we are taken to the Incident dashboard that will show us various things such as the number of alerts that have contributed to this incident, the alert source and the assets involved as well as where each incident falls within the MITRE ATT&CK framework:
