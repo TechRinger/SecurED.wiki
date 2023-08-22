@@ -5,13 +5,12 @@ You've been asked to figure out how all this happened so you can fix the securit
 
 Before we get started it's super important to have familiarity with your infrastructure when threat hunting so we can understand where each of the alerts is coming from and do our best to recognize if assets are behaving abnormally:
 
-![image](https://github.com/TechRinger/SecurED/blob/1c3d16c15271c666fae934ba7693728c8a85d1b8/docs/images/Dashboard.png)
 ![image](https://github.com/TechRinger/SecurED/assets/26468606/01613a63-1c11-44be-9685-59ccef1f1a61)
 
 Log in to your XDR dashboard and start the hunt!
 
 At first glance, we notice that there are several incidents in the dashboard, but one stands out with a maximum score of 100, severity of "High" and at least six Hosts that seem to have contributed via alerts to the overall incident:
-![alt text](https://github.com/TechRinger/SecurED/blob/f45ba6ac871a0c825958d8459fe1d5483368e11c/docs/images/Screenshot%202023-06-14%20at%2010.16.04%20AM.png)
+![image](https://github.com/TechRinger/SecurED/blob/1c3d16c15271c666fae934ba7693728c8a85d1b8/docs/images/Dashboard.png)
 
 When we click on the Incident with the highest score, we are taken to the Incident dashboard that will show us various things such as the number of alerts that have contributed to this incident, the alert source and the assets involved as well as where each incident falls within the MITRE ATT&CK framework:
 <img src='https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-14%20at%2011.04.59%20AM.png'/>
