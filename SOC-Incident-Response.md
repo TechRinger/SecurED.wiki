@@ -22,8 +22,8 @@ Once we are taken to the page with the associated alerts we can see two contribu
 We can see a nice graph of undeniably related events in the causality chain view. In order to determine what process was associated with encrypting files we may generally want to start looking at processes from right to left as each process/alert has a parent that initiated it and understanding the logic flow is key to identifying loopholes:
 <img src = 'https://github.com/TechRinger/SecurED/blob/d4e15759c9842c043d9af28e7636e5ce84d66458/docs/images/impactcausality.png'/>
 
-Following this rationale let's click on the rightmost alert "2E2D.tmp" to see what its contributors are:
-<img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-14%20at%2011.50.30%20AM.png'/>
+In Cortex, any circle in the causality chain that is red is associated with "malware", so let's click on the rightmost red circle "LB3.exe" to see why it contributed to this incident. Because we know that this ransomware encrypted all the files on the domain controller we should be interested in the "file" tab to see if this executable was indeed the ransomware responsible for our DC exploit:
+<img src = 'https://github.com/TechRinger/SecurED/blob/dc05eed0fa4d07fb7fd19e315cbb9cd0179a39c4/docs/images/LB3.png'/>
 
 We select the alert tab in the menu as indicated above to narrow down our results. We notice something that clearly demonstrates causality; The LB3.exe executable is responsible for running this process and was executed by user "WHITEHATFUN\jenkins". We also notice that in the File section, it looks like this process seems to be renaming things on behalf of the application "LB3.exe":
 <img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-14%20at%2011.57.52%20AM.png'/>
