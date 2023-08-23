@@ -79,9 +79,9 @@ To confirm our suspicions, let's compare this timestamp (16:13:34) from the Jenk
 Knowing our network is paramount to being successful in threat hunting. Having said that we need to recognize that the process responsible for the Jenkins causality chain was jenkins.exe. It would behoove us to have a conversation with the server admin responsible for this service to find out what it does and how it works to aid our hunting.
 
 After speaking with them they told us what its role is and that it has the ability to run commands. When we drill down into each of the bubbles we see that the cmd.exe process that spawned the calculator LOLBIN did so via a batch file which the admin mentioned was one of its features. We also see that there is another cmd process which called out a batch file to download calculator.exe:
-# Download
+DOWNLOAD:
 <img src = 'https://github.com/TechRinger/SecurED/blob/e255482f52992a1367f3287ade1d3d197de616a7/docs/images/jenkinscalcdown.png'/>
-# Execution
+EXECUTION:
 <img src = 'https://github.com/TechRinger/SecurED/blob/e255482f52992a1367f3287ade1d3d197de616a7/docs/images/jenkinscalcexe.png'/>
 
 It seems like someone likely got access to the Jenkins box and possibly found out how to execute commands on it from the web interface (Java.exe correlation) to download and run the file. Equally as important to note is that the batch file downloaded calculator.exe from our Web server IP!!! This is definitely something we need to look into.
