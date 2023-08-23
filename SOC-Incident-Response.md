@@ -1,5 +1,6 @@
 # Incident Response
-You are enjoying a warm cup of tea on Tuesday evening when you are alerted by one of the System Administrators around 18:30 that the domain controller appears to have been hit by Ransomware. They tell you that they cannot open any of their files and that a note was left on their desktop instructing them to pay a ransom before all of their data will be released on the dark web and lost forever. To make matters worse, after the administrator got back to his desk to log back in, he found that his password no longer worked!
+You are enjoying a warm cup of tea on Tuesday evening when you are alerted by one of the System Administrators that the domain controller appears to have been hit by Ransomware. They tell you that they cannot open any of their files and that a note was left on their desktop instructing them to pay a ransom before all of their data will be released on the dark web and lost forever. To make matters worse, after the administrator got back to his desk to log back in, he found that his password no longer worked! The admin shares a screenshot they took as this was happening:
+<img src = 'https://github.com/TechRinger/SecurED/blob/ec874c438002c52efb263ba31fa42bcef381a9e2/docs/images/DCencrypted.png'/>
 
 You've been asked to figure out how all this happened so you can fix the security holes in the network. Thankfully, because you have a consolidated logging solution including firewall and endpoint logs, you should have sufficient data to be able to determine the root cause. 
 
@@ -25,11 +26,9 @@ We can see a nice graph of undeniably related events in the causality chain view
 In Cortex, any circle in the causality chain that is red is associated with "malware", so let's click on the rightmost red circle "LB3.exe" to see why it contributed to this incident. Because we know that this ransomware encrypted all the files on the domain controller we should be interested in the "file" tab to see if this executable was indeed the ransomware responsible for our DC exploit:
 <img src = 'https://github.com/TechRinger/SecurED/blob/dc05eed0fa4d07fb7fd19e315cbb9cd0179a39c4/docs/images/LB3.png'/>
 
-We select the alert tab in the menu as indicated above to narrow down our results. We notice something that clearly demonstrates causality; The LB3.exe executable is responsible for running this process and was executed by user "WHITEHATFUN\jenkins". We also notice that in the File section, it looks like this process seems to be renaming things on behalf of the application "LB3.exe":
-<img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-14%20at%2011.57.52%20AM.png'/>
+We can confirm that LB3.exe is definitely the ransomware executable as the file type seen above in the "File Write" process (of which there are upwards of 30k) is "YiKufXUCn" which is the name of the readme file our administrator initially shared with us which also corresponds with the file names on the DC now.
 
-We need some more data to make an accurate assertion as to the root cause however, so let's move to the left of the causality chain and see if the LB3.exe executable is our problem child. Left click on the LB3.exe alert and you can quickly see that there have been upwards of 30k alerts associated with the "file" category....definitely unusual. Clicking on the "File" category we have our suspicions confirmed...this is ransomware running through various directories and renaming files:
-<img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-14%20at%2011.48.13%20AM.png'/>
+Also of importance is that the user responsible for executing this process was WHITEHATFUN\jenkins. Knowing our environment you find this odd because that user is the process admin for our CI/CD pipeline tool "Jenkins" which lives on a separate server in the DC!
 
 While this doesn't help us get out of our ransomware situation, it gives us something to focus on....HOW did it get there? If we click on the "Alert" tab we can see that the first alert informs us that this executable was run via "cmd.exe":
 <img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-20%20at%2010.38.52%20AM.png'/>
