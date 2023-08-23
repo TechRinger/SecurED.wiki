@@ -20,7 +20,7 @@ Once we are taken to the page with the associated alerts we can see two contribu
 <img src = 'https://github.com/TechRinger/SecurED/blob/66572457e8a6a403c54caa32b740f3855872cef1/docs/images/ransomwarecc.png'/>
 
 We can see a nice graph of undeniably related events in the causality chain view. In order to determine what process was associated with encrypting files we may generally want to start looking at processes from right to left as each process/alert has a parent that initiated it and understanding the logic flow is key to identifying loopholes:
-<img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-14%20at%2011.40.11%20AM.png'/>
+<img src = 'https://github.com/TechRinger/SecurED/blob/d4e15759c9842c043d9af28e7636e5ce84d66458/docs/images/impactcausality.png'/>
 
 Following this rationale let's click on the rightmost alert "2E2D.tmp" to see what its contributors are:
 <img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-14%20at%2011.50.30%20AM.png'/>
