@@ -33,12 +33,12 @@ Also of importance is that the user responsible for executing this process was W
 While this doesn't help us get out of our ransomware situation, it gives us something to focus on....HOW did it get there? If we click on the "Alert" tab we can see that the first alert informs us that this executable was run via "cmd.exe":
 <img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-20%20at%2010.38.52%20AM.png'/>
 
-Continuing towards the left in the causality chain, let's see what data we can get from the cmd.exe alert. Click on the cmd.exe bubble in the causality chain and in the table below select the "Process" tab to view the cmd.exe child processes :
-<img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-20%20at%2010.42.39%20AM.png'/>
+Continuing towards the left in the causality chain, let's see what data we can get from the cmd.exe alert. Click on the cmd.exe circle in the causality chain and in the table below select the "Process" tab to view the cmd.exe child processes :
+<img src = 'https://github.com/TechRinger/SecurED/blob/9b75736a7057db57a00b998cee17f8766e195e3d/docs/images/cmdlb3.png'/>
 
-Above, we can clearly see that cmd.exe ran a powershell command to both downloads the LB3.exe file from the 172.16.160.100 host as well as run it which is why we also see "powershell.exe" in the causality chain as a forked off process that played some role in this attack. The question now is: who or what executed cmd.exe? 
+Above, we can clearly see that cmd.exe ran a powershell command to both download the LB3.exe file from the 172.16.160.100 host as well as run it which is why we also see "powershell.exe" in the causality chain as a forked off process that played some role in this attack. We also see that that this is when the attacker changed the administrators username. The question now is: who or what executed cmd.exe? 
 
-Going back to the causality chain, we see that whoami.exe seems to be responsible for the cmd.exe process, let's confirm this by clicking on the "whoami.exe" bubble:
+Going back to the causality chain, we see that calculator.exe seems to be responsible for the cmd.exe process. We also know that it is encircled with red, let's confirm this by clicking on the "calculator.exe" circle:
 <img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-20%20at%2012.38.55%20PM.png'/>
 
 Indeed it does look like whoami.exe execuatable is malware which is something Cortex helps us identify simply by noting that any "bubble" encircled with red is identified as malware. We can also see that the path for this malware is NOT the default location for the whoami utility by looking at the "CMD" value above. Clicking on the "process" tab also confirms that this executable spawned the cmd.exe sub process.
