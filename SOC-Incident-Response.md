@@ -66,29 +66,27 @@ When the results are filtered out, we obviously want to focus on anything with a
 
 When the causality chain pops up we immediately notice that cortex has detected malware in the same calculator.exe executable...this cannot be a coincidence! Let's expand the calulator.exe bubble to see the subprocesses it spawned by right clicking on it and selecting "View children".
 
-We see that it was responsible for starting the cmd.exe process so lets keep building out the "bubbles" to view their children until we get either to the end or to something interesting:
-<img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-20%20at%2010.21.36%20PM.png'/>
+We see that it was responsible for starting the cmd.exe process so lets keep building out the "bubbles" to view their children until we get either to the end or to something interesting.
+<img src = 'https://github.com/TechRinger/SecurED/blob/654f612474e40980a07d0e0849d139caccdc3c6b/docs/images/jenkinspstimestamp.png'/>
 
-After some poking around we find powershell...definitely normal behavior, but given the context with which it was invoked and the timeline around it, this is something we need to look into. Looking down at the alerts we see that powershell was responsible for creating an "Outgoing" network connection to our data center! In the alert description, we also see that the destination port was 5985 which is used for WinRM which also uses wsmprovhost to handle connection requests. Could be a coincidence but we are all in IT and we don't believe in coincidence right?
-<img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-20%20at%209.48.22%20PM.png'/> 
+After some poking around we find powershell...definitely normal behavior, but given the context with which it was invoked and the timeline around it, this is something we need to look into. Looking down at the alerts in the "All Actions" column we see that powershell was yet again responsible for creating an "Outgoing" network connection to our data center (thanks firewall)! In the alert description, we also see that the destination port was 5985 which is used for WinRM which also uses wsmprovhost to handle connection requests. Could be a coincidence but we are all in IT and we don't believe in coincidence right?
 
-To confirm our suspicions, let's compare the timestamps from the Jenkins box (who's user was responsible for the alerts on the DC) and the first alert we received from the DC tied to the wsmprovhost process.
-
-## Jenkins:
-<img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-20%20at%2010.40.20%20PM.png'/>
+To confirm our suspicions, let's compare this timestamp (16:13:34) from the Jenkins box (who's user was responsible for the alerts on the DC) with the timestamp from the first alert we received from the DC agent tied to the wsmprovhost process:
 
 ## DC:
-<img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-20%20at%2010.34.56%20PM.png'/>
+<img src = 'https://github.com/TechRinger/SecurED/blob/654f612474e40980a07d0e0849d139caccdc3c6b/docs/images/dctimestamp.png'/>
 
-They match! We knew our intuition wouldn't let us down. There is still an issue that I see that bothers me slightly....why are the malicious executables different? They seem to have the same behavior but this might cause our investigation to take a little longer. On a hunch, I decide to open up both causality chains to look at the file hash of both executables and can confirm that they are indeed the same file so we know we are definitely on the right track:
-<img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-20%20at%2010.49.43%20PM.png'/>
+Knowing our network is paramount to being successful in threat hunting. Having said that we need to recognize that the process responsible for the Jenkins causality chain was jenkins.exe. It would behoove us to have a conversation with the server admin responsible for this service to find out what it does and how it works to aid our hunting.
 
-Let's pause for a moment and recognize that the process responsible for the Jenkins causality chain was jenkins.exe. It would behoove us to have a conversation with the server admin responsible for this service to find out what it does and how it works to aid our hunting. After speaking with them they told us what its role is and that it has the ability to run commands. When we drill down into each of the bubbles we see that the cmd.exe process that spawned the COMSurrogate executable did so via a batch file which the admin mentioned was one of its features. It seems like someone likely got access to the Jenkins box and possibly found out how to execute commands on it from the web interface (Java.exe correlation) to download and run the file. We see in the cmd.exe bubble that there was a batch script associated with the COMSurrogate.exe file so we ask the web admin if there is a way to see old jobs/tasks on Jenkins to confirm this utility is what caused the executable to run and this is what they sent us:
-<img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-21%20at%2010.38.22%20AM.png'/>
+After speaking with them they told us what its role is and that it has the ability to run commands. When we drill down into each of the bubbles we see that the cmd.exe process that spawned the calculator LOLBIN did so via a batch file which the admin mentioned was one of its features. We also see that there is another cmd process which called out a batch file to download calculator.exe:
+# Download
+<img src = 'https://github.com/TechRinger/SecurED/blob/e255482f52992a1367f3287ade1d3d197de616a7/docs/images/jenkinscalcdown.png'/>
+# Execution
+<img src = 'https://github.com/TechRinger/SecurED/blob/e255482f52992a1367f3287ade1d3d197de616a7/docs/images/jenkinscalcexe.png'/>
 
-<img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-21%20at%2010.41.24%20AM.png'/>
+It seems like someone likely got access to the Jenkins box and possibly found out how to execute commands on it from the web interface (Java.exe correlation) to download and run the file.
 
-We've now confirmed that the Jenkins webapp was the conduit the attacker leveraged to execute local system commands. How did they do this though? A software user probably should have rights beyond the scope of what the application can do. We find that in a previous build the attacker looked at the rights associated with this service before running further commands and discovered that this user has full domain admin privileges:
+We've now confirmed that the Jenkins webapp was the conduit the attacker leveraged to execute local system commands. How did they do this though? A software user probably should have rights beyond the scope of what the application can do. We find that in a previous Jenkins build per the server admin that the attacker looked at the rights associated with this service before running further commands and discovered that this user has full domain admin privileges:
 <img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-21%20at%2010.45.49%20AM.png'/>
 
 This is certainly something that needs to be addressed by adhering to the core tenants of zero trust! While we can see that the file was executed, we want to see if we can find out how the file got on the server...after all, there is no access to the DC from the public internet and very strict controls using app-id to only allow the DC zone boxes to access certain things on the public internet with a threat prevention profile tied to the policy, so unless this was an ssl session and we weren't decrypting, this file likely was grabbed from an internal resource. Since the Java executable is responsible for spawning the cmd process and we don't see any file transfers in the cmd.exe "bubbles", let's move left in the causality chain to the 
