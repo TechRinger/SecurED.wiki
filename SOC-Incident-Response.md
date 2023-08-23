@@ -84,7 +84,7 @@ After speaking with them they told us what its role is and that it has the abili
 # Execution
 <img src = 'https://github.com/TechRinger/SecurED/blob/e255482f52992a1367f3287ade1d3d197de616a7/docs/images/jenkinscalcexe.png'/>
 
-It seems like someone likely got access to the Jenkins box and possibly found out how to execute commands on it from the web interface (Java.exe correlation) to download and run the file.
+It seems like someone likely got access to the Jenkins box and possibly found out how to execute commands on it from the web interface (Java.exe correlation) to download and run the file. Equally as important to note is that the batch file downloaded calculator.exe from our Web server IP!!! This is definitely something we need to look into.
 
 We've now confirmed that the Jenkins webapp was the conduit the attacker leveraged to execute local system commands. How did they do this though? A software user probably should have rights beyond the scope of what the application can do. We find that in a previous Jenkins build per the server admin that the attacker looked at the rights associated with this service before running further commands and discovered that this user has full domain admin privileges:
 <img src = 'https://github.com/TechRinger/SecurED/blob/27af9a845707cdb5f1602d8193eb334e76cb0ace/docs/images/Screenshot%202023-06-21%20at%2010.45.49%20AM.png'/>
