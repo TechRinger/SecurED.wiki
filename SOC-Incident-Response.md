@@ -147,19 +147,19 @@ The most notable thing is that, yet again, we see our public webserver reference
 
 What this tells me is that there was likely a vulnerability on the web server that needs to get patched up, and that if it was exploited and is used as a file server for the calculator.exe malware rather than just placing it directly on the user machines and servers that the attacker was unable to branch out of the DMZ zone. The next course of action they took after staging the reverse shell executable was to try to reach out to users likely via a phishing campaign, enticing them to grab the file and run it to give him access to domain computers.
 
+From here, let's go back to the dashboard and investigate that other incident with a score of 20:
+<img src = 'https://github.com/TechRinger/SecurED/blob/440715f82dc64671091bece54ea134571478c71c/docs/images/incident20.png'>
+When we get to the incident section select "See all" alert sources. When we get to the alerts for that incident, we can scroll over to the description section to tell us all we need to know! We see that there seem to be several alerts tied to "Web application attack detection":
+<img src = 'https://github.com/TechRinger/SecurED/blob/440715f82dc64671091bece54ea134571478c71c/docs/images/lfi.png'>
+This shows us that there was a PHP script that was run to open a reverse shell to 172.16.160.100 using socat (netcat alternative) which should NOT be something that is allowed on a web server (include statement is a web security vulnerability allowing for Local File Inclusion (LFI) in the URL path). This may be where everything started and if not for some security hygiene oversights, this entire attack could have been prevented! While this does not confirm that this is how calculator.exe was put on the server, we can go to the query builder to search for that filename and see when the first occurrence of it being seen on our network was.
 
-Let's see if we can corroborate. Right click on the "chrome.exe" bubble and select "View children" to see why it was included in the causality chain and hopefully we can identify why WINWORD.exe was referenced:
-<img src = 'https://github.com/TechRinger/SecurED/blob/1e5d67dac9c56d37e0116944df97d531d79b2268/docs/images/Screenshot%202023-06-22%20at%201.00.24%20PM.png'>
-When you scroll to the bottom we finally see a call to the Word subprocess and we can see that it was referenced because Vader decided to click on a compelling link:
-<img src = 'https://github.com/TechRinger/SecurED/blob/1e5d67dac9c56d37e0116944df97d531d79b2268/docs/images/Screenshot%202023-06-22%20at%201.02.42%20PM.png'>
-
-Let's see if we can find out what the document is doing using our XDR tool. Exit out of the child processes and in the table below, click the "process" submenu. Scroll to the right until you get to the TARGET_PROCESS_COMMAND column and look for a cell that has cmd.exe in it:
-
-![image](https://github.com/TechRinger/SecurED/assets/26468606/3cbbda86-b059-4dcc-b3b2-3e1d2f707a33)
-
-
-This is clearly how our attacker got in! This document was responsible for the cmd.exe process calls we saw above, utilizing curl to grab the whoami.exe file from the web server. We can confirm this by grabbing the file and inspecting it:
-<img src = 'https://github.com/TechRinger/SecurED/blob/509668f39b0732c69ee8417670c2191f66d787dd/docs/images/Screenshot%202023-06-22%20at%202.15.39%20PM.png'>
-We should probably run a scan against this file hash against all of our endpoints, remove it and quarantine the endpoints for further analysis...That will at least stop the bleeding temporarily. 
-
-What it won't stop is preventing other users from accidentally happening about the whoami.exe file on the web server OR other files from being uploaded to the web server. We need to have the server admin identify how files can be uploaded to the web server and lock it down.
+In order to do this, go to the main XDR page then Incident Response>Investigation>Query Builder and select "File" as the query type, type "calculator.exe" as the Name and use the 17th as the "Custom" date:
+<img src = 'https://github.com/TechRinger/SecurED/blob/440715f82dc64671091bece54ea134571478c71c/docs/images/filequery.png'>
+When the results populate, we are most interested in either a match associated with our web application (DVWA) or the first time this file was seen...fortunately for us, the oldest log was from the DVWA machine:
+<img src = 'https://github.com/TechRinger/SecurED/blob/440715f82dc64671091bece54ea134571478c71c/docs/images/filefirstseen.png'>
+To get more data and close this investigation out, right click on the alert and view it in the causality chain:
+https://github.com/TechRinger/SecurED/blob/5b9cca3ff85ed49efdbfcb5a35d8b269db2090c8/docs/images/socatandcalcfound.png
+This is promising. We can see that socat popped up again showing us that it was used to call out "curl" which was subsequently used to fetch the calculator.exe file from that same up-to-no-good ip! The only remaining question that comes up is "why was this not included in the incident?". The answer is because this was a PE file on a Linux machine and the XDR agent only performs local analysis on ELF files which is why the agent did not catch calculator.exe as malware. Fortunately for us, we have our firewall logs that show this file in transit at the same time:
+<img src = 'https://github.com/TechRinger/SecurED/blob/333059f76f01aec372af989560dab33905fa923c/docs/images/firewallcalc.png'>
+Had I had the firewall certificate updated after I spun up a new VM we would have seen that firewall log in the causality chain associated with the socat LFI alerts and saved us a little bit of work, but this is a shared lab and I can't control what others are doing in this environment. I can give an example of what this would look like with the added firewall context however from a previous walkthrough:
+<img src = 'https://github.com/TechRinger/SecurED/blob/c72dbedd71971eddfafd9d4cbb8665c48b17ffe5/docs/images/withfirewall.png'>.
